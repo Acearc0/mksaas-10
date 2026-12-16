@@ -48,6 +48,17 @@ node server.mjs --port 5000
 
 构建脚本只复制 `index.html`、`favicon.ico` 和 `assets/` 到 `dist/`；`server.mjs`、`scripts/`、`README.md`、参考截图与 `.git` 不会成为可访问的静态文件。`dist/` 和 `.vercel/` 已加入 `.gitignore`，不要提交构建产物。推送到 Git 远端后，Vercel 会在云端重新执行同一构建命令。
 
+### 调整构建时长
+
+`scripts/build.mjs` 默认在复制完静态文件后等待 **30 秒** 再结束构建，使 Vercel 构建日志和构建耗时包含这段等待。这不是页面运行时代码，不会影响网页加载速度。
+
+可以在 Vercel 项目的 **Settings → Environment Variables** 中设置 `BUILD_DELAY_MS` 来调整，单位为毫秒：
+
+- `BUILD_DELAY_MS=60000`：延长到约 60 秒
+- `BUILD_DELAY_MS=0`：关闭等待
+- 未设置时使用默认值 `30000`
+- 最大会被限制为 10 分钟；本地快速构建可在 PowerShell 中先执行 `$env:BUILD_DELAY_MS=0` 再运行 `npm run build`
+
 ## 页面内容
 
 | 区块 | 说明 |
